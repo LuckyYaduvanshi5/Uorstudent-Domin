@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - UOR Portfolios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text { -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; }
+        .animated-gradient-bg {
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+         .section-title-underline::after {
+            content: ''; display: block; width: 60px; height: 4px; margin-top: 8px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-light': '#06b6d4', 'secondary-light': '#ec4899', 'accent-light': '#f59e0b',
+                        'base-100-light': '#ffffff', 'base-200-light': '#f3f4f6', 'base-300-light': '#e5e7eb',
+                        'neutral-light': '#1f2937', 'neutral-light-soft': '#4b5563',
+                        'primary-dark': '#22d3ee', 'secondary-dark': '#f472b6', 'accent-dark': '#fbbf24',
+                        'base-100-dark': '#111827', 'base-200-dark': '#1f2937', 'base-300-dark': '#374151',
+                        'neutral-dark': '#f3f4f6', 'neutral-dark-soft': '#d1d5db',
+                    },
+                }
+            },
+            plugins: [require('@tailwindcss/typography')],
+        }
+    </script>
+</head>
+<body class="bg-base-100-light text-neutral-light dark:bg-base-100-dark dark:text-neutral-dark antialiased font-sans min-h-screen flex flex-col">
+
+    <!-- Simplified Header -->
+    <header class="sticky top-0 z-50 bg-base-100-light/80 dark:bg-base-100-dark/80 backdrop-blur-md shadow-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-3xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark gradient-text">UOR</span><span class="text-neutral-light dark:text-neutral-dark">Portfolios</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <button id="theme-toggle" type="button" class="text-neutral-light-soft dark:text-neutral-dark-soft hover:bg-base-300-light dark:hover:bg-base-300-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark rounded-lg text-sm p-2.5 transition-colors duration-300">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 10.607a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM10 18a1 1 0 011-1v-1a1 1 0 11-2 0v1a1 1 0 011 1zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-12 md:py-20">
+        <div class="max-w-3xl mx-auto bg-base-200-light dark:bg-base-200-dark p-8 md:p-10 rounded-xl shadow-xl">
+            <h1 class="text-3xl md:text-4xl font-bold mb-6 text-neutral-light dark:text-neutral-dark">Terms and Conditions</h1>
+            <div class="prose prose-lg dark:prose-invert max-w-none text-neutral-light-soft dark:text-neutral-dark-soft">
+                <p>Last updated: May 09, 2025</p>
+                <p>Please read these terms and conditions carefully before using Our Service.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Interpretation and Definitions</h2>
+                <p><strong>Interpretation:</strong> The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+                <p><strong>Definitions:</strong> For the purposes of these Terms and Conditions:</p>
+                <ul>
+                    <li><strong>Service</strong> refers to the website uorstudent.me and the subdomain provisioning service offered.</li>
+                    <li><strong>Terms and Conditions</strong> (also referred as "Terms") mean these Terms and Conditions that form the entire agreement between You and UOR Portfolios regarding the use of the Service.</li>
+                    <li><strong>You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.</li>
+                    <li><strong>Website</strong> refers to UOR Portfolios, accessible from uorstudent.me</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Acknowledgment</h2>
+                <p>These are the Terms and Conditions governing the use of this Service and the agreement that operates between You and UOR Portfolios. These Terms and Conditions set out the rights and obligations of all users regarding the use of the Service.</p>
+                <p>Your access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms and Conditions. These Terms and Conditions apply to all visitors, users, and others who access or use the Service.</p>
+                <p>By accessing or using the Service You agree to be bound by these Terms and Conditions. If You disagree with any part of these Terms and Conditions then You may not access the Service.</p>
+                <p>You represent that you are a student of the University of Rajasthan. The Service is offered exclusively to current students of the University of Rajasthan.</p>
+                <p>Your access to and use of the Service is also conditioned on Your acceptance of and compliance with the Privacy Policy of UOR Portfolios. Our Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your personal information when You use the Application or the Website and tells You about Your privacy rights and how the law protects You. Please read Our Privacy Policy carefully before using Our Service.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Service Provision</h2>
+                <p>The Service provides a personalized subdomain (e.g., yourname.uorstudent.me) for a one-time fee as specified on the Website.</p>
+                <p>The subdomain is manually configured and provisioned. We aim to complete this process within 24-48 hours of payment confirmation, but this timeframe is an estimate and may vary.</p>
+                <p>You are responsible for providing accurate information for subdomain registration and for managing the content hosted on your subdomain.</p>
+                <p>We reserve the right to refuse or cancel a subdomain request at our discretion, for reasons including but not limited to: requested name is offensive, infringes on trademarks, or is otherwise inappropriate.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">User Responsibilities</h2>
+                <p>You agree not to use the Service for any unlawful purpose or any purpose prohibited under this clause. You agree not to use the Service in any way that could damage the Service, the reputation of UOR Portfolios, or the University of Rajasthan.</p>
+                <p>You are responsible for the security of your hosting account and any content you publish on your subdomain.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Fees and Payment</h2>
+                <p>A one-time fee is required for the subdomain service, as stated on the Website. This fee is non-refundable once the subdomain has been provisioned.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Intellectual Property</h2>
+                <p>The Service and its original content (excluding Content provided by You or other users), features and functionality are and will remain the exclusive property of UOR Portfolios and its licensors. The Service is protected by copyright, trademark, and other laws of both India and foreign countries.</p>
+                
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Limitation of Liability</h2>
+                <p>To the maximum extent permitted by applicable law, in no event shall UOR Portfolios or its suppliers be liable for any special, incidental, indirect, or consequential damages whatsoever (including, but not limited to, damages for loss of profits, loss of data or other information, for business interruption, for personal injury, loss of privacy arising out of or in any way related to the use of or inability to use the Service).</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">"AS IS" and "AS AVAILABLE" Disclaimer</h2>
+                <p>The Service is provided to You "AS IS" and "AS AVAILABLE" and with all faults and defects without warranty of any kind. To the maximum extent permitted under applicable law, UOR Portfolios, on its own behalf and on behalf of its Affiliates and its and their respective licensors and service providers, expressly disclaims all warranties, whether express, implied, statutory or otherwise, with respect to the Service.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Governing Law</h2>
+                <p>The laws of India, excluding its conflicts of law rules, shall govern this Terms and Your use of the Service. Your use of the Application may also be subject to other local, state, national, or international laws.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Changes to These Terms and Conditions</h2>
+                <p>We reserve the right, at Our sole discretion, to modify or replace these Terms at any time. If a revision is material We will make reasonable efforts to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at Our sole discretion.</p>
+                <p>By continuing to access or use Our Service after those revisions become effective, You agree to be bound by the revised terms. If You do not agree to the new terms, in whole or in part, please stop using the website and the Service.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Contact Us</h2>
+                <p>If you have any questions about these Terms and Conditions, You can contact us:</p>
+                <ul>
+                    <li>By email: contact@uorstudent.me</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simplified Footer -->
+    <footer class="py-8 bg-base-200-light dark:bg-base-200-dark border-t border-base-300-light dark:border-base-300-dark">
+        <div class="container mx-auto px-6 text-center text-neutral-light-soft dark:text-neutral-dark-soft">
+            <div class="my-2 text-sm">
+                <a href="index.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Home</a> |
+                <a href="disclaimer.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Disclaimer</a> |
+                <a href="terms.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Terms & Conditions</a> |
+                <a href="privacy.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Privacy Policy</a>
+            </div>
+            <p class="text-sm">&copy; <span id="currentYear"></span> uorstudent.me - A personal project.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme switcher logic (same as disclaimer.html)
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
+            }
+        }
+        function toggleTheme() {
+            const currentTheme = localStorage.getItem('color-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('color-theme', newTheme);
+            applyTheme(newTheme);
+        }
+        const storedTheme = localStorage.getItem('color-theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        applyTheme(storedTheme || preferredTheme);
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

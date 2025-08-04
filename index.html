@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Digital Identity: Personalized Subdomains for UOR Students</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-light': '#4F46E5',     // Vibrant Indigo (indigo-600)
+                        'secondary-light': '#DB2777',   // Vibrant Pink (pink-600)
+                        'accent-light': '#14B8A6',      // Bright Teal (teal-500)
+                        'base-100-light': '#F9FAFB',
+                        'base-200-light': '#F3F4F6',
+                        'base-300-light': '#E5E7EB',
+                        'neutral-light': '#1F2937',
+                        'neutral-light-soft': '#4B5563',
+
+                        'primary-dark': '#818CF8',      // Lighter Indigo for Dark (indigo-400)
+                        'secondary-dark': '#F472B6',    // Lighter Pink for Dark (pink-400)
+                        'accent-dark': '#2DD4BF',       // Lighter Teal for Dark (teal-400)
+                        'base-100-dark': '#111827',
+                        'base-200-dark': '#1F2937',
+                        'base-300-dark': '#374151',
+                        'neutral-dark': '#F3F4F6',
+                        'neutral-dark-soft': '#D1D5DB',
+                    },
+                    animation: {
+                        'gradient-animation': 'gradient-animation-kf 15s ease infinite',
+                        'fadeInUp': 'fadeInUp-kf 0.8s ease-out forwards',
+                        'zoomIn': 'zoomIn-kf 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        'gradient-animation-kf': {
+                            '0%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                            '100%': { 'background-position': '0% 50%' },
+                        },
+                        'fadeInUp-kf': {
+                            'from': { opacity: '0', transform: 'translateY(20px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'zoomIn-kf': {
+                            'from': { opacity: '0', transform: 'scale(0.95)' },
+                            'to': { opacity: '1', transform: 'scale(1)' },
+                        },
+                    }
+                }
+            },
+            plugins: [] // Changed from require() to empty array for CDN compatibility
+        }
+    </script>
+    <style>
+        /* Base body styles are applied via classes on the <body> tag directly */
+        /* e.g., <body class="bg-base-100-light text-neutral-light dark:bg-base-100-dark dark:text-neutral-dark antialiased font-sans"> */
+
+        /* Custom utilities / components */
+        .animated-gradient-bg {
+            background-size: 200% 200%;
+            /* The animation 'gradient-animation' is defined in tailwind.config and should generate a utility class e.g. animate-gradient-animation */
+            /* If using CDN and it doesn't pick up, define it directly: */
+            animation: gradient-animation-kf 15s ease infinite;
+        }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Default light mode border */
+            /* Background color/opacity should be applied with Tailwind utilities like bg-opacity-50 bg-white etc. */
+        }
+        .dark .glass-card {
+            border-color: rgba(255, 255, 255, 0.1); /* Default dark mode border */
+        }
+        .section-title-underline {
+            height: 4px;
+            width: 80px; 
+            /* Gradient will be applied via Tailwind classes on the element itself */
+        }
+
+        /* Keyframes for animations - these are referenced by animation utilities in tailwind.config */
+        /* Or can be directly used if utility classes don't work as expected with CDN */
+        @keyframes gradient-animation-kf {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes fadeInUp-kf {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn-kf {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F9FC; /* base-200-light */
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #2D3748; /* base-200-dark */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A0AEC0; /* A neutral gray */
+            border-radius: 4px;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #718096; /* A darker neutral gray */
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; 
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #A0AEC0;
+        }
+    </style>
+    <!-- Favicon and other meta tags -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <meta name="description" content="Get your professional *.uorstudent.me subdomain. Perfect for University of Rajasthan students to showcase their portfolios and projects.">
+    <meta name="keywords" content="uorstudent, uniraj, university of rajasthan, subdomain, portfolio, student portfolio, web development, student project">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://uorstudent.me/"> <!-- Replace with your actual domain -->
+    <meta property="og:title" content="Your Digital Identity: Personalized Subdomains for UOR Students">
+    <meta property="og:description" content="Get your professional *.uorstudent.me subdomain. Perfect for University of Rajasthan students to showcase their portfolios and projects.">
+    <meta property="og:image" content="https://uorstudent.me/assets/RU-campus.webp"> <!-- Replace with a link to a suitable preview image -->
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://uorstudent.me/"> <!-- Replace with your actual domain -->
+    <meta property="twitter:title" content="Your Digital Identity: Personalized Subdomains for UOR Students">
+    <meta property="twitter:description" content="Get your professional *.uorstudent.me subdomain. Perfect for University of Rajasthan students to showcase their portfolios and projects.">
+    <meta property="twitter:image" content="https://uorstudent.me/assets/RU-campus.webp"> <!-- Replace with a link to a suitable preview image -->
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://uorstudent.me/" /> <!-- Replace with your actual domain -->
+</head>
+<body class="bg-base-100-light text-neutral-light dark:bg-base-100-dark dark:text-neutral-dark antialiased font-sans">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 transition-all duration-300 ease-in-out md:h-20" id="pageHeader">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center h-full">
+            <a href="#" class="text-2xl font-bold flex items-center text-indigo-700 dark:text-indigo-300">
+                UOR Student Dev Portfolios
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-5 lg:space-x-6"> 
+                <a href="#why-subdomain" class="nav-link-desktop">Benefits</a>
+                <a href="#how-it-works" class="nav-link-desktop">How It Works</a>
+                <a href="#pricing" class="nav-link-desktop">Pricing</a>
+                <a href="#request-form" class="nav-link-desktop">Request Form</a>
+                <a href="#faq" class="nav-link-desktop">FAQ</a>
+                <button id="theme-toggle-desktop" class="p-2 rounded-md hover:bg-base-200-light dark:hover:bg-base-200-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark" aria-label="Toggle theme">
+                    <svg id="theme-icon-sun-desktop" class="h-6 w-6 text-yellow-500 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-15.66l-.707.707M4.04 19.96l-.707.707M21 12h-1M4 12H3m15.66 8.66l-.707-.707M4.04 4.04l-.707-.707" /></svg>
+                    <svg id="theme-icon-moon-desktop" class="h-6 w-6 text-indigo-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-button" class="p-2 rounded-md text-neutral-light dark:text-neutral-dark hover:bg-base-200-light dark:hover:bg-base-200-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark" aria-label="Open menu" aria-expanded="false">
+                    <svg id="mobile-menu-icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                    <svg id="mobile-menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-base-200-light dark:bg-base-200-dark shadow-lg py-2">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#why-subdomain" class="nav-link-mobile">Benefits</a>
+                <a href="#how-it-works" class="nav-link-mobile">How It Works</a>
+                <a href="#pricing" class="nav-link-mobile">Pricing</a>
+                <a href="#request-form" class="nav-link-mobile">Request Form</a>
+                <a href="#faq" class="nav-link-mobile">FAQ</a>
+            </div>
+            <div class="px-4 py-3 border-t border-base-300-light dark:border-base-300-dark">
+                <button id="theme-toggle-mobile" class="w-full flex items-center justify-between text-neutral-light dark:text-neutral-dark hover:bg-base-300-light dark:hover:bg-base-300-dark p-2 rounded-md" aria-label="Toggle theme">
+                    <span>Toggle Theme</span>
+                    <span>
+                        <svg id="theme-icon-sun-mobile" class="h-6 w-6 text-yellow-500 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-15.66l-.707.707M4.04 19.96l-.707.707M21 12h-1M4 12H3m15.66 8.66l-.707-.707M4.04 4.04l-.707-.707" /></svg>
+                        <svg id="theme-icon-moon-mobile" class="h-6 w-6 text-indigo-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main> <!-- SEO: Added main tag -->
+        <!-- Hero Section -->
+        <section id="hero" class="relative bg-gradient-to-br from-indigo-200 via-purple-200 to-pink-200 dark:from-indigo-900 dark:via-purple-900 dark:to-gray-900 text-slate-800 dark:text-slate-200 min-h-[85vh] md:min-h-[calc(100vh-5rem)] flex items-center py-16 md:py-20">
+            <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center justify-between">
+                <!-- Left Column: Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0 animate-fadeInUp">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-pink-600 dark:from-purple-400 dark:via-indigo-400 dark:to-pink-400">Showcase Your Web Dev Skills</span>
+                        <span class="block mt-2">with a Personalized UOR Subdomain</span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 max-w-xl mx-auto lg:mx-0 text-slate-700 dark:text-slate-300">
+                        Get your professional portfolio URL <code class="bg-slate-200 dark:bg-slate-700 px-1 py-0.5 rounded text-sm">[YourName].uorstudent.me</code> for a one-time fee of ₹49 only. Perfect for University of Rajasthan web development students.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#request-form" class="inline-block bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-semibold py-3 px-8 rounded-lg text-lg shadow-md transform hover:scale-105 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-800">
+                            Request Your Subdomain
+                        </a>
+                        <a href="#how-it-works" class="inline-block bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 border border-indigo-600 dark:border-indigo-400 font-semibold py-3 px-8 rounded-lg text-lg shadow-md hover:bg-indigo-50 dark:hover:bg-slate-600 transform hover:scale-105 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-700">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Mockup -->
+                <div class="hidden lg:flex lg:items-center lg:justify-center lg:w-1/2 mt-10 lg:mt-0 animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="bg-white dark:bg-slate-800 p-4 sm:p-6 rounded-xl shadow-2xl w-full max-w-lg transform transition-all hover:scale-105 duration-300">
+                        <div class="flex items-center space-x-1.5 mb-4">
+                            <div class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-2 sm:p-3 rounded-md mb-4 shadow-inner">
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">yourname.uorstudent.me</p>
+                        </div>
+                        <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-md mb-3 h-20 sm:h-28 shadow-inner"></div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-700 dark:bg-blue-700 dark:text-blue-200 px-2.5 py-1 text-xs sm:text-sm rounded-full font-medium">HTML</span>
+                            <span class="bg-indigo-100 text-indigo-700 dark:bg-indigo-700 dark:text-indigo-200 px-2.5 py-1 text-xs sm:text-sm rounded-full font-medium">CSS</span>
+                            <span class="bg-yellow-100 text-yellow-700 dark:bg-yellow-700 dark:text-yellow-200 px-2.5 py-1 text-xs sm:text-sm rounded-full font-medium">JavaScript</span>
+                            <span class="bg-sky-100 text-sky-700 dark:bg-sky-700 dark:text-sky-200 px-2.5 py-1 text-xs sm:text-sm rounded-full font-medium">React</span>
+                            <span class="bg-purple-100 text-purple-700 dark:bg-purple-700 dark:text-purple-200 px-2.5 py-1 text-xs sm:text-sm rounded-full font-medium">UOR Student</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-md h-12 sm:h-16 shadow-inner"></div>
+                            <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-md h-12 sm:h-16 shadow-inner"></div>
+                            <div class="bg-slate-100 dark:bg-slate-700 p-4 rounded-md h-12 sm:h-16 shadow-inner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Subdomain Section (Now "Benefits") -->
+        <section id="why-subdomain" class="py-20 md:py-28 bg-base-200-light dark:bg-base-200-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Benefits of a *.uorstudent.me Subdomain
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12" id="why-us-cards">
+                    <!-- Cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-20 md:py-28 bg-base-100-light dark:bg-base-100-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Simple Steps to Get Started
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                <div id="how-it-works-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Steps will be dynamically injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 md:py-28 bg-gradient-to-br from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animated-gradient-bg text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 animate-fadeInUp">Unbeatable Student Price</h2>
+                <div class="inline-block glass-card p-8 md:p-12 rounded-2xl shadow-2xl animate-zoomIn" style="animation-delay: 0.2s;">
+                    <span class="text-6xl md:text-7xl font-extrabold block mb-2 bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 via-orange-300 to-red-300">₹49</span>
+                    <span class="text-xl text-gray-100 dark:text-gray-200 block">One-Time Fee. Forever Yours.</span>
+                    <p class="text-sm text-gray-200 dark:text-gray-300 mt-4 max-w-xs mx-auto">No hidden charges, no monthly subscriptions. Just a single payment for your professional subdomain.</p>
+                </div>
+                <div class="mt-10 animate-fadeInUp" style="animation-delay: 0.4s;">
+                    <a href="#request-form" class="bg-white text-primary-light dark:text-primary-dark font-bold py-3 px-8 rounded-lg text-lg shadow-xl transform hover:scale-105 hover:bg-gray-50 dark:hover:bg-gray-100 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-white/50">
+                        Claim Your Subdomain - Just ₹49!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Form Section -->
+        <section id="request-form" class="py-20 md:py-28 bg-base-200-light dark:bg-base-200-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Claim Your Unique Subdomain
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                
+                <form id="subdomainRequestForm" action="https://formspree.io/f/xdkgdaql" method="POST" class="max-w-xl mx-auto bg-base-100-light dark:bg-base-300-dark p-8 md:p-10 rounded-xl shadow-2xl animate-zoomIn" style="animation-delay: 0.3s;">
+                    <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <label for="full-name" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Full Name</label>
+                            <input type="text" name="full-name" id="full-name" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="e.g., Priya Sharma">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="email" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Email Address</label>
+                            <input type="email" name="email" id="email" required class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="you@example.com">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="transaction-id" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Payment Transaction ID (Optional)</label>
+                            <input type="text" name="transaction-id" id="transaction-id" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="e.g., T1234567890">
+                        </div>
+                        <div>
+                            <label for="subdomain-prefix" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Desired Subdomain</label>
+                            <div class="mt-1 flex rounded-md shadow-sm">
+                                <input type="text" name="subdomain-prefix" id="subdomain-prefix" required class="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-l-md focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm border-base-300-light dark:border-base-300-dark bg-white dark:bg-base-100-dark placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="yourname">
+                                <span class="inline-flex items-center px-3 rounded-r-md border border-l-0 border-base-300-light dark:border-base-300-dark bg-base-200-light dark:bg-base-200-dark text-neutral-light-soft dark:text-neutral-dark-soft sm:text-sm">.uorstudent.me</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="year-course" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Year & Course</label>
+                            <input type="text" name="year-course" id="year-course" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="e.g., 2nd Year, B.Tech CSE">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="portfolio-link" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Link to Current Project/Portfolio (Optional)</label>
+                            <input type="url" name="portfolio-link" id="portfolio-link" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="https://yourusername.github.io">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="message" class="block text-sm font-medium text-neutral-light dark:text-neutral-dark-soft">Message / Specific Requests (Optional)</label>
+                            <textarea id="message" name="message" rows="3" class="mt-1 block w-full px-3 py-2 bg-white dark:bg-base-100-dark border border-base-300-light dark:border-base-300-dark rounded-md shadow-sm focus:outline-none focus:ring-primary-light dark:focus:ring-primary-dark focus:border-primary-light dark:focus:border-primary-dark sm:text-sm placeholder-neutral-light-soft/50 dark:placeholder-neutral-dark-soft/50" placeholder="Any specific domain configuration needs?"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-base font-medium text-white bg-gradient-to-r from-primary-light via-secondary-light to-accent-light hover:from-primary-light/90 hover:via-secondary-light/90 hover:to-accent-light/90 dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark dark:hover:from-primary-dark/90 dark:hover:via-secondary-dark/90 dark:hover:to-accent-dark/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-light dark:focus:ring-offset-base-300-dark dark:focus:ring-primary-dark transition duration-300 transform hover:scale-105">
+                            Submit Request
+                        </button>
+                    </div>
+                    <div id="form-submission-status" class="max-w-xl mx-auto mt-6"></div>
+                    <p class="mt-4 text-xs text-center text-neutral-light-soft/80 dark:text-neutral-dark-soft/80">We'll get back to you after reviewing your request. Ensure you complete the payment to expedite the process.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Payment Instructions Section -->
+        <section id="payment" class="py-20 md:py-28 bg-base-200-light dark:bg-base-200-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Complete Your Payment
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                <div class="max-w-2xl mx-auto grid grid-cols-1 gap-8">
+                    <div class="glass-card bg-base-100-light dark:bg-base-300-dark p-8 md:p-10 rounded-xl shadow-2xl animate-zoomIn" style="animation-delay: 0.3s;">
+                        <h3 class="text-2xl font-semibold mb-6 text-center text-neutral-light dark:text-neutral-dark">Pay via UPI / QR Code</h3>
+                        <div class="flex flex-col items-center space-y-6">
+                            <img src="QR.jpg" alt="UPI QR Code for Payment" class="w-48 h-48 md:w-56 md:h-56 rounded-lg shadow-md border-4 border-primary-light dark:border-primary-dark object-contain">
+                            <p class="text-lg text-neutral-light dark:text-neutral-dark">
+                                Scan the QR code with any UPI app or pay to:
+                            </p>
+                            <p class="text-xl font-bold text-primary-light dark:text-primary-dark bg-base-200-light dark:bg-base-100-dark px-4 py-2 rounded-md">
+                                9667907515@mbk
+                            </p>
+                            <p class="text-sm text-neutral-light-soft dark:text-neutral-dark-soft mt-2">
+                                After payment, please mention the transaction ID in the request form or in your email to us for faster processing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- University Images Section -->
+        <section id="university-images" class="py-20 md:py-28 bg-base-100-light dark:bg-base-100-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Building Trust & Transparency
+                </h2>
+                <div class="section-title-underline mb-12 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                <p class="text-center max-w-3xl mx-auto text-neutral-light-soft dark:text-neutral-dark-soft mb-12 animate-fadeInUp" style="animation-delay: 0.3s;">
+                    This is a student-led initiative to provide valuable digital tools. Please note: this service is not officially affiliated with the University of Rajasthan. The images below are representative and aim to evoke a sense of our university community.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 animate-fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="glass-card bg-base-200-light/50 dark:bg-base-200-dark/50 p-4 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <img src="assets/RU-campus.webp" alt="University of Rajasthan Campus Scenery" class="rounded-lg w-full h-56 object-cover">
+                        <p class="text-center mt-3 text-sm text-neutral-light-soft dark:text-neutral-dark-soft">UOR Campus Life</p>
+                    </div>
+                    <div class="glass-card bg-base-200-light/50 dark:bg-base-200-dark/50 p-4 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <img src="assets/RU-building.webp" alt="Iconic Building of University of Rajasthan" class="rounded-lg w-full h-56 object-cover">
+                        <p class="text-center mt-3 text-sm text-neutral-light-soft dark:text-neutral-dark-soft">Architectural Landmark</p>
+                    </div>
+                    <div class="glass-card bg-base-200-light/50 dark:bg-base-200-dark/50 p-4 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <img src="assets/RU.webp" alt="University of Rajasthan Emblem or Students" class="rounded-lg w-full h-56 object-cover">
+                        <p class="text-center mt-3 text-sm text-neutral-light-soft dark:text-neutral-dark-soft">Spirit of UOR</p>
+                    </div>
+                </div>
+                <p class="text-center mt-8 text-xs text-neutral-light-soft/80 dark:text-neutral-dark-soft/80 animate-fadeInUp" style="animation-delay: 0.5s;">
+                    These images are for illustrative purposes. This project is not officially affiliated with the University of Rajasthan. <a href="disclaimer.html" class="underline hover:text-primary-light dark:hover:text-primary-dark">Read full disclaimer</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- After Payment & Hosting Info (Combined for better flow) -->
+        <section id="next-steps" class="py-20 md:py-28 bg-base-200-light dark:bg-base-200-dark">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    What's Next?
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                
+                <div class="space-y-12">
+                    <div id="after-payment" class="bg-base-100-light dark:bg-base-300-dark p-8 md:p-10 rounded-xl shadow-xl animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-primary-light dark:bg-primary-dark text-white mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold mb-3 text-neutral-light dark:text-neutral-dark">Subdomain Activation</h3>
+                                <p class="text-neutral-light-soft dark:text-neutral-dark-soft leading-relaxed mb-3">
+                                    Subdomain creation is a manual process. Expect an email confirmation once <code class="bg-base-200-light dark:bg-base-200-dark px-1.5 py-0.5 rounded text-secondary-light dark:text-secondary-dark">yourname.uorstudent.me</code> is live, typically within <strong class="text-yellow-500 dark:text-yellow-400">24-48 hours</strong> (up to 72 hours in some cases).
+                                </p>
+                                <p class="text-neutral-light-soft dark:text-neutral-dark-soft leading-relaxed">
+                                    This email will also guide you on the next steps for pointing it to your hosting.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="hosting-info" class="bg-base-100-light dark:bg-base-300-dark p-8 md:p-10 rounded-xl shadow-xl animate-fadeInUp" style="animation-delay: 0.4s;">
+                         <div class="flex items-start">
+                            <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-secondary-light dark:bg-secondary-dark text-white mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold mb-3 text-neutral-light dark:text-neutral-dark">Hosting Your Portfolio</h3>
+                                <p class="text-neutral-light-soft dark:text-neutral-dark-soft leading-relaxed mb-3">
+                                    You'll host your website files on platforms like <strong class="text-primary-light dark:text-primary-dark">GitHub Pages</strong>, <strong class="text-secondary-light dark:text-secondary-dark">Netlify</strong>, <strong class="text-accent-light dark:text-accent-dark">Vercel</strong>, or any static hosting provider.
+                                </p>
+                                <p class="text-neutral-light-soft dark:text-neutral-dark-soft leading-relaxed">
+                                    We'll need a CNAME target (e.g., <code class="bg-base-200-light dark:bg-base-200-dark px-1.5 py-0.5 rounded text-yellow-500 dark:text-yellow-400">yourusername.github.io</code>) or an A record IP from your host to link your subdomain. Detailed instructions will be in your confirmation email!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 md:py-28 bg-base-100-light dark:bg-base-100-dark">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-neutral-light dark:text-neutral-dark animate-fadeInUp">
+                    Frequently Asked Questions
+                </h2>
+                <div class="section-title-underline mb-16 mx-auto bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark animate-fadeInUp" style="animation-delay: 0.2s;"></div>
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="bg-base-200-light dark:bg-base-200-dark p-6 rounded-lg shadow-md animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <h3 class="text-lg font-semibold text-neutral-light dark:text-neutral-dark">What is this service about?</h3>
+                        <p class="mt-2 text-neutral-light-soft dark:text-neutral-dark-soft">This service provides students of the University of Rajasthan with a personalized <code class="text-xs bg-base-300-light dark:bg-base-300-dark px-1 py-0.5 rounded">*.uorstudent.me</code> subdomain for their portfolios or personal websites for a small one-time fee.</p>
+                    </div>
+                    <div class="bg-base-200-light dark:bg-base-200-dark p-6 rounded-lg shadow-md animate-fadeInUp" style="animation-delay: 0.4s;">
+                        <h3 class="text-lg font-semibold text-neutral-light dark:text-neutral-dark">How much does it cost?</h3>
+                        <p class="mt-2 text-neutral-light-soft dark:text-neutral-dark-soft">It's a one-time fee of ₹49. There are no recurring charges or hidden costs. See our <a href="#pricing" class="underline hover:text-primary-light dark:hover:text-primary-dark">Pricing section</a> for details.</p>
+                    </div>
+                    <div class="bg-base-200-light dark:bg-base-200-dark p-6 rounded-lg shadow-md animate-fadeInUp" style="animation-delay: 0.5s;">
+                        <h3 class="text-lg font-semibold text-neutral-light dark:text-neutral-dark">Is this an official University of Rajasthan service?</h3>
+                        <p class="mt-2 text-neutral-light-soft dark:text-neutral-dark-soft">No, this is an independent, student-led initiative and is not officially affiliated with the University of Rajasthan. Please see our <a href="disclaimer.html" class="underline hover:text-primary-light dark:hover:text-primary-dark">disclaimer</a>.</p>
+                    </div>
+                    <div class="bg-base-200-light dark:bg-base-200-dark p-6 rounded-lg shadow-md animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <h3 class="text-lg font-semibold text-neutral-light dark:text-neutral-dark">How long does it take to get my subdomain?</h3>
+                        <p class="mt-2 text-neutral-light-soft dark:text-neutral-dark-soft">Once you submit your request and complete the payment, your subdomain will typically be live within 24-72 hours. We'll notify you via email.</p>
+                    </div>
+                     <div class="bg-base-200-light dark:bg-base-200-dark p-6 rounded-lg shadow-md animate-fadeInUp" style="animation-delay: 0.7s;">
+                        <h3 class="text-lg font-semibold text-neutral-light dark:text-neutral-dark">Can I point it to any hosting?</h3>
+                        <p class="mt-2 text-neutral-light-soft dark:text-neutral-dark-soft">Yes! You can point your subdomain to services like GitHub Pages, Netlify, Vercel, or any custom hosting that supports CNAME records. We'll provide guidance if needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main> <!-- SEO: Added main tag -->
+
+    <!-- Footer -->
+    <footer class="py-12 md:py-16 bg-base-200-light dark:bg-base-200-dark border-t border-base-300-light dark:border-base-300-dark">
+        <div class="container mx-auto px-6 text-center text-neutral-light-soft dark:text-neutral-dark-soft">
+            <div class="mb-6 animate-fadeInUp">
+                <a href="#" class="text-xl font-bold flex items-center justify-center text-indigo-700 dark:text-indigo-300">
+                    UOR Student Dev Portfolios
+                </a>
+            </div>
+            <p class="text-sm mb-4 animate-fadeInUp" style="animation-delay: 0.1s;">
+                A personal project to provide University of Rajasthan students with professional subdomains.
+            </p>
+            <p class="text-xs mb-6 max-w-2xl mx-auto animate-fadeInUp" style="animation-delay: 0.2s;">
+                <strong>Disclaimer:</strong> This website and service are independently operated and are not officially affiliated, endorsed, or sponsored by the University of Rajasthan or any of its associated entities. All views and services offered here are solely those of the project owner.
+            </p>
+            <div class="flex flex-wrap justify-center items-center space-x-4 sm:space-x-6 mb-6 animate-fadeInUp" style="animation-delay: 0.3s;">
+                <a href="#why-subdomain" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Benefits</a>
+                <a href="#how-it-works" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">How It Works</a>
+                <a href="#pricing" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Pricing</a>
+                <a href="#request-form" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Request Form</a>
+                <a href="#faq" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">FAQ</a>
+                <a href="disclaimer.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Disclaimer</a>
+                <a href="terms.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Terms</a>
+                <a href="privacy.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors">Privacy</a>
+            </div>
+            <p class="text-xs animate-fadeInUp" style="animation-delay: 0.4s;">
+                &copy; <span id="currentYear"></span> UORPortfolios. All Rights Reserved. Designed with passion.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

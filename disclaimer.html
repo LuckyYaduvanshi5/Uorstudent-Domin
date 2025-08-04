@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer - UOR Portfolios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Basic styles for theme consistency - can be expanded */
+        .gradient-text { -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; }
+        .animated-gradient-bg {
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .section-title-underline::after {
+            content: ''; display: block; width: 60px; height: 4px; margin-top: 8px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // or 'media'
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-light': '#06b6d4', 'secondary-light': '#ec4899', 'accent-light': '#f59e0b',
+                        'base-100-light': '#ffffff', 'base-200-light': '#f3f4f6', 'base-300-light': '#e5e7eb',
+                        'neutral-light': '#1f2937', 'neutral-light-soft': '#4b5563',
+                        'primary-dark': '#22d3ee', 'secondary-dark': '#f472b6', 'accent-dark': '#fbbf24',
+                        'base-100-dark': '#111827', 'base-200-dark': '#1f2937', 'base-300-dark': '#374151',
+                        'neutral-dark': '#f3f4f6', 'neutral-dark-soft': '#d1d5db',
+                    },
+                }
+            },
+            plugins: [],
+        }
+    </script>
+</head>
+<body class="bg-base-100-light text-neutral-light dark:bg-base-100-dark dark:text-neutral-dark antialiased font-sans min-h-screen flex flex-col">
+
+    <!-- Simplified Header -->
+    <header class="sticky top-0 z-50 bg-base-100-light/80 dark:bg-base-100-dark/80 backdrop-blur-md shadow-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-3xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark gradient-text">UOR</span><span class="text-neutral-light dark:text-neutral-dark">Portfolios</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <button id="theme-toggle" type="button" class="text-neutral-light-soft dark:text-neutral-dark-soft hover:bg-base-300-light dark:hover:bg-base-300-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark rounded-lg text-sm p-2.5 transition-colors duration-300">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 10.607a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM10 18a1 1 0 011-1v-1a1 1 0 11-2 0v1a1 1 0 011 1zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-12 md:py-20">
+        <div class="max-w-3xl mx-auto bg-base-200-light dark:bg-base-200-dark p-8 md:p-10 rounded-xl shadow-xl">
+            <h1 class="text-3xl md:text-4xl font-bold mb-6 text-neutral-light dark:text-neutral-dark">Disclaimer</h1>
+            <div class="prose prose-lg dark:prose-invert max-w-none text-neutral-light-soft dark:text-neutral-dark-soft">
+                <p>Last updated: May 09, 2025</p>
+                <p>The information provided by UOR Portfolios ("we," "us," or "our") on uorstudent.me (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.</p>
+                
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Not Affiliated with University of Rajasthan</h2>
+                <p>UOR Portfolios is a personal project initiated by a student to help fellow students of the University of Rajasthan create and showcase their web development portfolios. This Site and its services are <strong class="text-red-500 dark:text-red-400">not official, endorsed, sponsored, or affiliated in any way with the University of Rajasthan</strong>. Any references to the University of Rajasthan are purely for descriptive and community-building purposes.</p>
+                
+                <h2 class="text-2xl font-semibold mt-6 mb-3">External Links Disclaimer</h2>
+                <p>The Site may contain (or you may be sent through the Site) links to other websites or content belonging to or originating from third parties or links to websites and features in banners or other advertising. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability, or completeness by us. WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR THE ACCURACY OR RELIABILITY OF ANY INFORMATION OFFERED BY THIRD-PARTY WEBSITES LINKED THROUGH THE SITE OR ANY WEBSITE OR FEATURE LINKED IN ANY BANNER OR OTHER ADVERTISING.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Personal Responsibility</h2>
+                <p>You acknowledge that you are using our Site and services voluntarily and that any choices, actions, and results now and in the future are solely your responsibility. We will not be liable to you or any other party for any decision made or action taken in reliance on the information given by our service.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Service Availability</h2>
+                <p>While we strive to keep the service operational, we do not guarantee that the service will be available at all times, and we will not be liable for any downtime or service interruptions.</p>
+
+                <p>By using this Site, you signify your acceptance of this Disclaimer. If you do not agree to this disclaimer, please do not use our Site.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simplified Footer -->
+    <footer class="py-8 bg-base-200-light dark:bg-base-200-dark border-t border-base-300-light dark:border-base-300-dark">
+        <div class="container mx-auto px-6 text-center text-neutral-light-soft dark:text-neutral-dark-soft">
+            <div class="my-2 text-sm">
+                <a href="index.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Home</a> |
+                <a href="disclaimer.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Disclaimer</a> |
+                <a href="terms.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Terms & Conditions</a> |
+                <a href="privacy.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Privacy Policy</a>
+            </div>
+            <p class="text-sm">&copy; <span id="currentYear"></span> uorstudent.me - A personal project.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme switcher logic
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = localStorage.getItem('color-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('color-theme', newTheme);
+            applyTheme(newTheme);
+        }
+
+        const storedTheme = localStorage.getItem('color-theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        applyTheme(storedTheme || preferredTheme);
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

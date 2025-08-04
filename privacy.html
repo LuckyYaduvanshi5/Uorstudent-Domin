@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - UOR Portfolios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text { -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; }
+        .animated-gradient-bg {
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+         .section-title-underline::after {
+            content: ''; display: block; width: 60px; height: 4px; margin-top: 8px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-light': '#06b6d4', 'secondary-light': '#ec4899', 'accent-light': '#f59e0b',
+                        'base-100-light': '#ffffff', 'base-200-light': '#f3f4f6', 'base-300-light': '#e5e7eb',
+                        'neutral-light': '#1f2937', 'neutral-light-soft': '#4b5563',
+                        'primary-dark': '#22d3ee', 'secondary-dark': '#f472b6', 'accent-dark': '#fbbf24',
+                        'base-100-dark': '#111827', 'base-200-dark': '#1f2937', 'base-300-dark': '#374151',
+                        'neutral-dark': '#f3f4f6', 'neutral-dark-soft': '#d1d5db',
+                    },
+                }
+            },
+            plugins: [require('@tailwindcss/typography')],
+        }
+    </script>
+</head>
+<body class="bg-base-100-light text-neutral-light dark:bg-base-100-dark dark:text-neutral-dark antialiased font-sans min-h-screen flex flex-col">
+
+    <!-- Simplified Header -->
+    <header class="sticky top-0 z-50 bg-base-100-light/80 dark:bg-base-100-dark/80 backdrop-blur-md shadow-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-3xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary-light via-secondary-light to-accent-light dark:from-primary-dark dark:via-secondary-dark dark:to-accent-dark gradient-text">UOR</span><span class="text-neutral-light dark:text-neutral-dark">Portfolios</span>
+                    </a>
+                </div>
+                <div class="flex items-center">
+                    <button id="theme-toggle" type="button" class="text-neutral-light-soft dark:text-neutral-dark-soft hover:bg-base-300-light dark:hover:bg-base-300-dark focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark rounded-lg text-sm p-2.5 transition-colors duration-300">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 10.607a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM10 18a1 1 0 011-1v-1a1 1 0 11-2 0v1a1 1 0 011 1zM3 11a1 1 0 100-2H2a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-12 md:py-20">
+        <div class="max-w-3xl mx-auto bg-base-200-light dark:bg-base-200-dark p-8 md:p-10 rounded-xl shadow-xl">
+            <h1 class="text-3xl md:text-4xl font-bold mb-6 text-neutral-light dark:text-neutral-dark">Privacy Policy</h1>
+            <div class="prose prose-lg dark:prose-invert max-w-none text-neutral-light-soft dark:text-neutral-dark-soft">
+                <p>Last updated: May 09, 2025</p>
+                <p>UOR Portfolios ("us", "we", or "our") operates the uorstudent.me website (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Information Collection and Use</h2>
+                <p>We collect several different types of information for various purposes to provide and improve our Service to you.</p>
+                <p><strong>Types of Data Collected:</strong></p>
+                <ul>
+                    <li><strong>Personal Data:</strong> While using our Service, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). Personally identifiable information may include, but is not limited to:
+                        <ul>
+                            <li>Email address</li>
+                            <li>Full Name</li>
+                            <li>Mobile Number</li>
+                            <li>Desired Subdomain Prefix</li>
+                            <li>University Roll Number (Optional)</li>
+                            <li>Portfolio Focus (Optional)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Usage Data:</strong> We may also collect information how the Service is accessed and used ("Usage Data"). This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data. (This is typically collected if analytics are used, specify if not).</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Use of Data</h2>
+                <p>UOR Portfolios uses the collected data for various purposes:</p>
+                <ul>
+                    <li>To provide and maintain the Service (specifically, to set up your requested subdomain).</li>
+                    <li>To notify you about changes to our Service.</li>
+                    <li>To communicate with you regarding your subdomain request and setup.</li>
+                    <li>To provide customer care and support.</li>
+                    <li>To monitor the usage of the Service (e.g., for troubleshooting or improvement, if analytics are used).</li>
+                    <li>To detect, prevent and address technical issues.</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Data Storage and Transfer</h2>
+                <p>Your information, including Personal Data, may be stored on servers or through third-party services (e.g., Formspree for form submissions, email provider for communication). If you are located outside India and choose to provide information to us, please note that we transfer the data, including Personal Data, to India and process it there.</p>
+                <p>Your consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.</p>
+                <p>We will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of your data and other personal information.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Disclosure of Data</h2>
+                <p>We will not sell or rent your Personal Data to third parties.</p>
+                <p>We may disclose your Personal Data in the good faith belief that such action is necessary to:</p>
+                <ul>
+                    <li>To comply with a legal obligation.</li>
+                    <li>To protect and defend the rights or property of UOR Portfolios.</li>
+                    <li>To prevent or investigate possible wrongdoing in connection with the Service.</li>
+                    <li>To protect the personal safety of users of the Service or the public.</li>
+                    <li>To protect against legal liability.</li>
+                </ul>
+                
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Security of Data</h2>
+                <p>The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Service Providers</h2>
+                <p>We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to assist us in analyzing how our Service is used. For example, we use Formspree for handling form submissions. These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Links to Other Sites</h2>
+                <p>Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit. We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Children's Privacy</h2>
+                <p>Our Service does not address anyone under the age of 18 ("Children"). We do not knowingly collect personally identifiable information from anyone under the age of 18. If you are a parent or guardian and you are aware that your Children has provided us with Personal Data, please contact us. If we become aware that we have collected Personal Data from children without verification of parental consent, we take steps to remove that information from our servers.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Changes to This Privacy Policy</h2>
+                <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We will let you know via email and/or a prominent notice on our Service, prior to the change becoming effective and update the "last updated" date at the top of this Privacy Policy.</p>
+                <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+
+                <h2 class="text-2xl font-semibold mt-6 mb-3">Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <ul>
+                    <li>By email: contact@uorstudent.me</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simplified Footer -->
+    <footer class="py-8 bg-base-200-light dark:bg-base-200-dark border-t border-base-300-light dark:border-base-300-dark">
+        <div class="container mx-auto px-6 text-center text-neutral-light-soft dark:text-neutral-dark-soft">
+            <div class="my-2 text-sm">
+                <a href="index.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Home</a> |
+                <a href="disclaimer.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Disclaimer</a> |
+                <a href="terms.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Terms & Conditions</a> |
+                <a href="privacy.html" class="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mx-2">Privacy Policy</a>
+            </div>
+            <p class="text-sm">&copy; <span id="currentYear"></span> uorstudent.me - A personal project.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme switcher logic (same as disclaimer.html)
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                if(themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
+                if(themeToggleLightIcon) themeToggleLightIcon.classList.add('hidden');
+            }
+        }
+        function toggleTheme() {
+            const currentTheme = localStorage.getItem('color-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('color-theme', newTheme);
+            applyTheme(newTheme);
+        }
+        const storedTheme = localStorage.getItem('color-theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        applyTheme(storedTheme || preferredTheme);
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
